@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miderz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+  <span class="logo" onclick="goHome()">Miderz</span>
+  <div class="search-wrap">
+    <input id="q" placeholder="Search videos or channels..." oninput="renderHome()">
+    <button class="icon-btn" onclick="renderHome()">🔍</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar">
+    <button class="side-btn active" id="btn-home" onclick="goHome()">🏠 Home</button>
+    <h4>Channels</h4>
+    <div id="channel-list"></div>
+  </aside>
+
+  <main id="main"></main>
+</div>
+
+<script src="data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+let currentCat = 'All';
+let currentChan = '';
+let currentView = 'home';
+
+function allCats() {
+  return ['All', ...new Set(DATA.videos.map(v => v.cat))];
+}
+
+function renderSidebar() {
+  const list = $('#channel-list');
+  list.innerHTML = DATA.channels.map((c, i) => `
+    <button class="side-btn ${currentChan === c.name ? 'active' : ''}" onclick="goChannel(${i})">
+      <span class="avatar">${esc(c.name[0])}</span>
+      <span>${esc(c.name)}</span>
+    </button>
+  `).join('');
+  $('#btn-home').classList.toggle('active', currentView === 'home');
+}
+
+function thumbHTML(v) {
+  if (v.id.startsWith('list:')) {
+    return `<div class="thumb playlist-thumb">▶ Playlist</div>`;
+  }
+  return `<img class="thumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="">`;
+}
+
+function cardHTML(v, idx) {
+  return `
+    <div class="card reveal" onclick="playVideo(${idx})">
+      ${thumbHTML(v)}
+      <div class="card-info">
+        <div class="avatar small">${esc(v.ch[0])}</div>
+        <div>
+          <b>${esc(v.title)}</b>
+          <small>${esc(v.ch)}</small>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderGrid(list) {
+  if (!list.length) return `<p class="empty">No videos found here yet.</p>`;
+  return `<div class="grid">` + list.map((v) => {
+    const idx = DATA.videos.indexOf(v);
+    return cardHTML(v, idx);
+  }).join('') + `</div>`;
+}
+
+function renderHome() {
+  currentView = 'home';
+  currentChan = '';
+  const q = ($('#q').value || '').toLowerCase();
+  const cats = allCats();
+  const filtered = DATA.videos.filter(v =>
+    (currentCat === 'All' || v.cat === currentCat) &&
+    (v.title + v.ch).toLowerCase().includes(q)
+  );
+
+  $('#main').innerHTML = `
+    <div class="chips">
+      ${cats.map(c => `<button class="chip ${c === currentCat ? 'active' : ''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join('')}
+    </div>
+    ${renderGrid(filtered)}
+  `;
+  renderSidebar();
+  observeReveals();
+}
+
+function setCat(c) {
+  currentCat = c;
+  renderHome();
+}
+
+function goHome() {
+  currentCat = 'All';
+  currentChan = '';
+  $('#q').value = '';
+  renderHome();
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goChannel(i) {
+  const c = DATA.channels[i];
+  currentView = 'channel';
+  currentChan = c.name;
+  const list = DATA.videos.filter(v => v.ch === c.name);
+
+  $('#main').innerHTML = `
+    <div class="channel-header">
+      <div class="avatar large">${esc(c.name[0])}</div>
+      <div>
+        <h2>${esc(c.name)}</h2>
+        <p class="muted">${esc(c.cat)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
+      </div>
+    </div>
+    ${renderGrid(list)}
+  `;
+  renderSidebar();
+  observeReveals();
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function playVideo(i) {
+  const v = DATA.videos[i];
+  currentView = 'watch';
+  const src = v.id.startsWith('list:')
+    ? 'videoseries?list=' + encodeURIComponent(v.id.slice(5))
+    : encodeURIComponent(v.id);
+
+  const related = [
+    ...DATA.videos.filter(x => x !== v && x.cat === v.cat),
+    ...DATA.videos.filter(x => x !== v && x.cat !== v.cat)
+  ];
+
+  $('#main').innerHTML = `
+    <div class="watch">
+      <div class="player">
+        <iframe src="https://www.youtube.com/embed/${src}"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay;encrypted-media;picture-in-picture;fullscreen"
+          allowfullscreen></iframe>
+        <h2>${esc(v.title)}</h2>
+        <div class="card-info">
+          <div class="avatar">${esc(v.ch[0])}</div>
+          <div>
+            <b>${esc(v.ch)}</b>
+            <small>${esc(v.cat)}</small>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        ${renderGrid(related)}
+      </div>
+    </div>
+  `;
+  renderSidebar();
+  observeReveals();
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMenu() {
+  $('#sidebar').classList.toggle('open');
+}
+
+/* Scroll reveal animations */
+function observeReveals() {
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+}
+
+renderHome();
+</script>
+</body>
+</html>
