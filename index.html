@@ -34,8 +34,8 @@
 
         <div class="header-right">
             <a href="about.html" class="mission-btn" title="Our Mission / Manifesto">Mission</a>
-            <button class="theme-btn" id="theme-btn" onclick="cycleTheme()" title="Switch Theme (Black / Gold / White)">
-                <span id="theme-icon">⚫</span>
+            <button class="theme-btn" id="theme-btn" onclick="cycleTheme()" title="Switch Theme (Gold / White / Black)">
+                <span id="theme-icon">🟡</span>
             </button>
         </div>
     </header>
@@ -56,9 +56,9 @@
         let longIndex = 0;
         let longVolume = 100;
 
-        /* 3-THEME CYCLER */
-        const THEMES = ['black', 'gold', 'white'];
-        const THEME_ICONS = { black: '⚫', gold: '🟡', white: '⚪' };
+        /* 3-THEME CYCLER — BILLIONAIRE GOLD DEFAULT */
+        const THEMES = ['gold', 'white', 'black'];
+        const THEME_ICONS = { gold: '🟡', white: '⚪', black: '⚫' };
         let themeIndex = 0;
 
         function applyTheme(themeName) {
@@ -78,8 +78,8 @@
         }
 
         function initTheme() {
-            let saved = 'black';
-            try { saved = localStorage.getItem('miderz_theme') || 'black'; } catch (e) {}
+            let saved = 'gold';
+            try { saved = localStorage.getItem('miderz_theme') || 'gold'; } catch (e) {}
             applyTheme(saved);
         }
 
