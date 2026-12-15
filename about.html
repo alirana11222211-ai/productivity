@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Miderz — Quit Scrolling. Start Creating.</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f0b03'/><text x='50' y='70' font-size='64' font-family='Georgia,serif' font-weight='bold' fill='%23f5c542' text-anchor='middle'>M</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0b03;
+            --surface: #1e1607;
+            --fg: #fff8e6;
+            --mut: #c9b072;
+            --ac: #f5c542;
+            --ac-soft: #fff0a8;
+            --red: #e05656;
+            --line: rgba(245, 197, 66, 0.22);
+            --line-gold: rgba(245, 197, 66, 0.45);
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'Inter', -apple-system, Roboto, Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font: 15px/1.6 var(--sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(700px 420px at 0% 0%, rgba(245, 197, 66, 0.16), transparent 62%),
+                radial-gradient(700px 420px at 100% 10%, rgba(255, 232, 140, 0.10), transparent 60%),
+                radial-gradient(900px 500px at 50% 110%, rgba(212, 175, 55, 0.10), transparent 65%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--ac), transparent);
+            z-index: 100;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            height: 58px;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 11, 3, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 6px 24px rgba(245, 197, 66, 0.12);
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--ac);
+            text-decoration: none;
+            background: linear-gradient(90deg, #f5c542, #fff3b0, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .back-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--mut);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color .2s;
+        }
+        .back-link:hover { color: var(--ac); }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 86px 0 68px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+        }
+
+        .hero-kicker {
+            font-size: 11.5px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+            color: var(--ac);
+            font-weight: 700;
+        }
+
+        .hero-index {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 15px;
+            color: var(--mut);
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(42px, 7vw, 86px);
+            font-weight: 700;
+            line-height: 1.02;
+            letter-spacing: -1.5px;
+            color: var(--fg);
+            margin-bottom: 26px;
+        }
+
+        .hero h1 em {
+            display: block;
+            color: var(--ac);
+            font-weight: 400;
+            font-style: italic;
+            font-size: 0.82em;
+            margin-top: 6px;
+        }
+
+        .hero-desc {
+            max-width: 660px;
+            font-size: 17.5px;
+            line-height: 1.65;
+            color: #e8dec5;
+            margin-bottom: 32px;
+        }
+
+        .hero-desc strong { color: #fff; font-weight: 600; }
+
+        .shift-bar {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            border: 1px solid var(--line-gold);
+            background: rgba(245, 197, 66, 0.08);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .shift-bar .old { color: var(--mut); text-decoration: line-through; }
+        .shift-bar .arr { color: var(--ac); font-weight: 700; font-size: 18px; }
+        .shift-bar .new { color: var(--fg); font-weight: 700; }
+
+        /* WARNING VS FUTURE WIN */
+        .warn-section {
+            padding: 72px 0 64px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .sec-label {
+            font-size: 11.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ac);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .sec-title {
+            font-family: var(--serif);
+            font-size: clamp(26px, 3.6vw, 38px);
+            font-weight: 700;
+            margin-bottom: 34px;
+            letter-spacing: -0.4px;
+        }
+
+        .warn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .warn-card {
+            border-radius: 14px;
+            padding: 34px 30px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .warn-card.bad {
+            border-color: rgba(224, 86, 86, 0.36);
+            background: linear-gradient(160deg, rgba(224, 86, 86, 0.10), var(--surface) 55%);
+        }
+
+        .warn-card.good {
+            border-color: var(--ac);
+            background: linear-gradient(160deg, rgba(245, 197, 66, 0.16), var(--surface) 55%);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(245, 197, 66, 0.1);
+        }
+
+        .warn-tag {
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 4px;
+            margin-bottom: 18px;
+        }
+
+        .warn-card.bad .warn-tag {
+            color: var(--red);
+            background: rgba(224, 86, 86, 0.14);
+            border: 1px solid rgba(224, 86, 86, 0.35);
+        }
+
+        .warn-card.good .warn-tag {
+            color: var(--ac);
+            background: rgba(245, 197, 66, 0.14);
+            border: 1px solid var(--line-gold);
+        }
+
+        .warn-card h3 {
+            font-family: var(--serif);
+            font-size: clamp(22px, 2.5vw, 30px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .warn-card.bad h3 em { color: var(--red); font-style: italic; font-weight: 400; }
+        .warn-card.good h3 em { color: var(--ac-soft); font-style: italic; font-weight: 400; }
+
+        .warn-card p {
+            font-size: 14.8px;
+            color: #e5dcc6;
+            line-height: 1.62;
+            margin-bottom: 22px;
+        }
+
+        .warn-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-top: 1px solid var(--line);
+            padding-top: 18px;
+        }
+
+        .warn-list li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 14px;
+            color: var(--fg);
+            line-height: 1.45;
+        }
+
+        .warn-card.bad .warn-list li::before {
+            content: "✕";
+            color: var(--red);
+            font-weight: 800;
+            flex: none;
+        }
+
+        .warn-card.good .warn-list li::before {
+            content: "✓";
+            color: var(--ac);
+            font-weight: 800;
+            flex: none;
+        }
+
+        .middle-arrow-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 26px;
+        }
+
+        .middle-arrow-row .pill-arrow {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ac);
+            border: 1px solid var(--line-gold);
+            background: rgba(245, 197, 66, 0.1);
+            padding: 10px 22px;
+            border-radius: 999px;
+            letter-spacing: 0.6px;
+        }
+
+        /* OUTCOMES */
+        .outcomes { padding: 24px 0; }
+
+        .outcome-row {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            align-items: center;
+            padding: 46px 0;
+            border-bottom: 1px solid var(--line);
+            transition: border-color .25s ease;
+        }
+
+        .outcome-row:hover { border-color: var(--line-gold); }
+
+        .outcome-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 22px;
+        }
+
+        .outcome-num {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 15px;
+            color: var(--ac);
+            margin-top: 10px;
+            flex: none;
+        }
+
+        .outcome-title {
+            font-family: var(--serif);
+            font-size: clamp(28px, 4vw, 46px);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.8px;
+            color: var(--fg);
+        }
+
+        .outcome-title span {
+            color: var(--ac);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .outcome-right p {
+            font-size: 15.5px;
+            color: var(--mut);
+            line-height: 1.62;
+            margin-bottom: 14px;
+        }
+
+        .outcome-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .outcome-tags span {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--ac-soft);
+            background: rgba(245, 197, 66, 0.1);
+            border: 1px solid rgba(245, 197, 66, 0.3);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        /* ROADMAP */
+        .roadmap {
+            padding: 72px 0 64px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--ac);
+            border-radius: 8px;
+            padding: 26px 22px;
+            transition: transform .25s ease, border-color .25s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            border-color: var(--line-gold);
+        }
+
+        .step small {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--ac);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .step h3 {
+            font-family: var(--serif);
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            font-size: 13.8px;
+            color: var(--mut);
+            line-height: 1.55;
+        }
+
+        /* FOUNDER PORTFOLIO */
+        .portfolio { padding: 78px 0 60px; }
+
+        .portfolio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 28px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 36px;
+            align-items: stretch;
+        }
+
+        .profile-card {
+            background: linear-gradient(150deg, rgba(245, 197, 66, 0.16), var(--surface) 55%);
+            border: 1px solid var(--ac);
+            border-radius: 14px;
+            padding: 34px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .profile-mark {
+            width: 72px;
+            height: 72px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--ac-soft), var(--ac));
+            color: #120d02;
+            font-family: var(--serif);
+            font-size: 30px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            flex: none;
+            box-shadow: 0 10px 25px rgba(245, 197, 66, 0.35);
+        }
+
+        .profile-role {
+            font-size: 11px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--ac);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-name {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .profile-bio {
+            font-size: 14.5px;
+            color: #e2d8bf;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+        }
+
+        .p-stat small {
+            display: block;
+            font-size: 10.5px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--mut);
+            margin-bottom: 2px;
+        }
+
+        .p-stat b { font-size: 13.5px; color: var(--fg); }
+
+        .manifesto-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 34px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .manifesto-card .quote-mark {
+            font-family: var(--serif);
+            font-size: 54px;
+            line-height: 0.8;
+            color: var(--ac);
+            opacity: 0.65;
+            margin-bottom: 10px;
+        }
+
+        .manifesto-card blockquote {
+            font-family: var(--serif);
+            font-size: clamp(19px, 2.2vw, 24px);
+            font-style: italic;
+            line-height: 1.45;
+            color: var(--fg);
+            margin-bottom: 20px;
+        }
+
+        .manifesto-card .signature {
+            font-size: 12.5px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--ac);
+            font-weight: 700;
+        }
+
+        .manifesto-card .sig-sub {
+            font-size: 12.5px;
+            color: var(--mut);
+            margin-top: 2px;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 26px 0 54px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--mut);
+        }
+
+        @media(max-width: 860px) {
+            .warn-grid { grid-template-columns: 1fr; }
+            .outcome-row { grid-template-columns: 1fr; gap: 14px; padding: 34px 0; }
+            .steps { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .hero { padding: 56px 0 44px; }
+        }
+
+        @media(max-width: 600px) {
+            header { padding: 0 16px; }
+            .wrap { padding: 0 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">MIDERZ</a>
+        <a href="index.html" class="back-link">← Return to Library</a>
+    </header>
+
+    <div class="wrap">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-top">
+                <span class="hero-kicker">ITS TIME FOR YOU TO </span>
+                <span class="hero-index">Vol. 01 / Executive Focus</span>
+            </div>
+
+            <h1>
+                Quit DOOOM Scrolling.
+                <em>Start Creating.</em>
+            </h1>
+
+            <p class="hero-desc">
+                Your future is not waiting inside an infinite feed. <strong>Miderz</strong> exists to pull ambitious people out of bad algorithms and into real work — helping founders, CEOs, and startups <strong>build startups, master productivity, stay healthy, and make real money</strong> while others lose their hours to distraction.
+            </p>
+
+            <div class="shift-bar">
+                <span class="old">Doom-scrolling</span>
+                <span class="arr">⟶</span>
+                <span class="new">Building your future</span>
+            </div>
+        </section>
+
+        <!-- WARNING VS FUTURE WIN -->
+        <section class="warn-section">
+            <div class="sec-label">A Straight Warning</div>
+            <h2 class="sec-title">Quit the algorithm. Build your future instead.</h2>
+
+            <div class="warn-grid">
+                <!-- BAD SIDE: Warning -->
+                <div class="warn-card bad">
+                    <span class="warn-tag">✕ Warning — The Trap</span>
+                    <h3>Doom-scrolling quietly steals <em>your future</em>.</h3>
+                    <p>
+                        Every hour spent inside engineered short feeds trains your brain for distraction, kills deep focus, and leaves you watching other people win while your own goals sit untouched.
+                    </p>
+                    <ul class="warn-list">
+                        <li>Bad algorithms reward outrage, not progress</li>
+                        <li>2–3 hours a day lost = 700+ hours a year wasted</li>
+                        <li>Short-term dopamine kills long-term ambition</li>
+                        <li>You stay a spectator instead of a builder</li>
+                    </ul>
+                </div>
+
+                <!-- GOOD SIDE: Future outcome -->
+                <div class="warn-card good">
+                    <span class="warn-tag">◆ Outcome — The Win</span>
+                    <h3>Do the work, build skills, and <em>make real money</em>.</h3>
+                    <p>
+                        When you cut distraction and feed your mind high-signal material, your ability to build, lead, and earn changes completely. Focus compounds into startups, income, and freedom.
+                    </p>
+                    <ul class="warn-list">
+                        <li>Think clearly and make better high-stakes decisions</li>
+                        <li>Launch a startup or upgrade your career with real frameworks</li>
+                        <li>Build discipline, health, and mental endurance</li>
+                        <li>Turn focused hours into income, ownership, and freedom</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="middle-arrow-row">
+                <span class="pill-arrow">Quit Scrolling ⟶ Work Deeply ⟶ Build ⟶ Make Money &amp; Lead</span>
+            </div>
+        </section>
+
+        <!-- OUTCOMES -->
+        <section class="outcomes">
+
+            <div class="outcome-row">
+                <div class="outcome-left">
+                    <span class="outcome-num">01</span>
+                    <h2 class="outcome-title">Learn to <span>think</span> &amp; lead like a CEO</h2>
+                </div>
+                <div class="outcome-right">
+                    <p>Study real conversations with founders, investors, and operators. Understand how decisions are made at the top, how capital flows, and how leaders communicate under pressure.</p>
+                    <div class="outcome-tags">
+                        <span>Leadership</span>
+                        <span>Capital</span>
+                        <span>Strategy</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="outcome-row">
+                <div class="outcome-left">
+                    <span class="outcome-num">02</span>
+                    <h2 class="outcome-title">Build a <span>startup</span> from zero to traction</h2>
+                </div>
+                <div class="outcome-right">
+                    <p>Learn directly from Y Combinator lectures, product-market fit breakdowns, and raw founder war stories so you skip the beginner mistakes.</p>
+                    <div class="outcome-tags">
+                        <span>Startups</span>
+                        <span>PMF</span>
+                        <span>Fundraising</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="outcome-row">
+                <div class="outcome-left">
+                    <span class="outcome-num">03</span>
+                    <h2 class="outcome-title">Master <span>productivity</span> without burnout</h2>
+                </div>
+                <div class="outcome-right">
+                    <p>Replace distraction loops with deep work systems, focus frameworks, and routines that actually survive a busy week.</p>
+                    <div class="outcome-tags">
+                        <span>Deep Work</span>
+                        <span>Focus</span>
+                        <span>Systems</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="outcome-row">
+                <div class="outcome-left">
+                    <span class="outcome-num">04</span>
+                    <h2 class="outcome-title">Stay <span>healthy</span> enough to win the long game</h2>
+                </div>
+                <div class="outcome-right">
+                    <p>Dopamine control, sleep science, stress management, and exercise — because a broken body cannot run a growing company.</p>
+                    <div class="outcome-tags">
+                        <span>Sleep</span>
+                        <span>Dopamine</span>
+                        <span>Endurance</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ROADMAP -->
+        <section class="roadmap">
+            <div class="sec-label">The Progression</div>
+            <h2 class="sec-title">How Miderz moves you from scrolling to shipping</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <small>Stage 01</small>
+                    <h3>Break the Loop</h3>
+                    <p>Open Miderz instead of a short-video feed. One click puts you in front of high-signal talks.</p>
+                </div>
+
+                <div class="step">
+                    <small>Stage 02</small>
+                    <h3>Absorb Frameworks</h3>
+                    <p>Use Longs mode and playlists to watch full episodes and lectures continuously without clutter.</p>
+                </div>
+
+                <div class="step">
+                    <small>Stage 03</small>
+                    <h3>Apply &amp; Compound</h3>
+                    <p>Take one idea per day into your business, product, or routine. That is how operators actually level up.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOUNDER PORTFOLIO -->
+        <section class="portfolio">
+            <div class="portfolio-header">
+                <div>
+                    <div class="sec-label">Architect &amp; Founder</div>
+                    <h2 class="sec-title" style="margin-bottom:0">Behind Miderz</h2>
+                </div>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="profile-card">
+                    <div>
+                        <div class="profile-top">
+                            <div class="profile-mark">AA</div>
+                            <div>
+                                <div class="profile-role">CEO &amp; Founder</div>
+                                <div class="profile-name">Abdul Aleem</div>
+                            </div>
+                        </div>
+                        <p class="profile-bio">
+                            Software Engineer and Entrepreneur building tools that help founders, CEOs, and students reclaim their focus. Miderz is designed as an antidote to algorithmic distraction.
+                        </p>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="p-stat"><small>Role</small><b>CEO, Miderz</b></div>
+                        <div class="p-stat"><small>Discipline</small><b>Software Engineering</b></div>
+                        <div class="p-stat"><small>Focus</small><b>Founder Tools</b></div>
+                        <div class="p-stat"><small>Identity</small><b>Entrepreneur</b></div>
+                    </div>
+                </div>
+
+                <div class="manifesto-card">
+                    <div class="quote-mark">“</div>
+                    <blockquote>
+                        If you're not building something serious, the internet will happily consume your time. Miderz exists to make sure every video you watch pushes you closer to becoming the person who runs the room.
+                    </blockquote>
+                    <div class="signature">Abdul Aleem</div>
+                    <div class="sig-sub">CEO of Miderz · Software Engineer · Entrepreneur</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>Miderz — Executive Knowledge Library</span>
+            <span>Built with intent by Abdul Aleem</span>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
