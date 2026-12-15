@@ -1,21 +1,5 @@
-/* ================= THEME 1: OBSIDIAN BLACK ================= */
+/* ================= THEME 1 (DEFAULT): BILLIONAIRE GOLD ================= */
 :root,
-[data-theme="black"] {
-    --bg: #08080a;
-    --fg: #f4f2ed;
-    --mut: #93959e;
-    --ac: #d4af37;
-    --ac-2: #f5d77f;
-    --ac-glow: rgba(212, 175, 55, 0.28);
-    --card-bg: #121319;
-    --border: rgba(255, 255, 255, 0.08);
-    --hover-bg: rgba(212, 175, 55, 0.12);
-    --active-text: #08080a;
-    --serif: 'Playfair Display', Georgia, serif;
-    --sans: 'Inter', -apple-system, Roboto, Arial, sans-serif;
-}
-
-/* ================= THEME 2: BILLIONAIRE GOLD ================= */
 [data-theme="gold"] {
     --bg: #0f0b03;
     --fg: #fff8e6;
@@ -27,6 +11,22 @@
     --border: rgba(245, 197, 66, 0.28);
     --hover-bg: rgba(245, 197, 66, 0.16);
     --active-text: #120d02;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* ================= THEME 2: OBSIDIAN BLACK ================= */
+[data-theme="black"] {
+    --bg: #08080a;
+    --fg: #f4f2ed;
+    --mut: #93959e;
+    --ac: #d4af37;
+    --ac-2: #f5d77f;
+    --ac-glow: rgba(212, 175, 55, 0.28);
+    --card-bg: #121319;
+    --border: rgba(255, 255, 255, 0.08);
+    --hover-bg: rgba(212, 175, 55, 0.12);
+    --active-text: #08080a;
 }
 
 /* ================= THEME 3: CLEAN WHITE ================= */
@@ -115,6 +115,32 @@ header {
     background-clip: text;
     color: transparent;
     filter: drop-shadow(0 0 8px rgba(245, 197, 66, 0.35));
+}
+
+/* Mission button beside theme button */
+.mission-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--ac);
+    background: var(--hover-bg);
+    color: var(--ac);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+.mission-btn:hover {
+    background: var(--ac);
+    color: var(--active-text);
+    box-shadow: 0 0 16px var(--ac-glow);
 }
 
 .theme-btn {
@@ -224,7 +250,8 @@ nav {
     transition: width .2s ease, min-width .2s ease, flex-basis .2s ease;
 }
 
-nav button {
+nav button,
+.nav-link-btn {
     display: flex;
     gap: 10px;
     align-items: center;
@@ -239,10 +266,12 @@ nav button {
     font: inherit;
     font-weight: 600;
     cursor: pointer;
+    text-decoration: none;
     transition: all .18s ease;
 }
 
-nav button:hover { background: var(--hover-bg); }
+nav button:hover,
+.nav-link-btn:hover { background: var(--hover-bg); }
 
 nav button.on {
     background: var(--hover-bg);
@@ -258,6 +287,7 @@ nav button.on {
     place-items: center;
     flex: none;
     color: var(--fg);
+    font-size: 15px;
 }
 
 .nav-divider {
@@ -311,7 +341,8 @@ body.mini nav {
     padding: 8px 4px;
 }
 
-body.mini nav button {
+body.mini nav button,
+body.mini .nav-link-btn {
     flex-direction: column;
     justify-content: center;
     text-align: center;
@@ -331,7 +362,8 @@ body.mini nav .chan-name,
 body.mini nav .nav-divider,
 body.mini nav .channels-head,
 body.mini nav .show-more-btn,
-body.mini .sub-channels {
+body.mini .sub-channels,
+body.mini .nav-link-btn .chan-name {
     display: none !important;
 }
 
@@ -489,7 +521,7 @@ body.longs-mode .search-form {
 }
 .card:hover .th { transform: scale(1.05); }
 
-/* Playlist thumbnail with automatic real image */
+/* Playlist thumbnail */
 .th-wrap.playlist {
     position: relative;
 }
@@ -561,7 +593,7 @@ nav .av {
 }
 
 /* ==========================================
-   LONGS FEED — BIG 16:9 LANDSCAPE BOX
+   LONGS FEED — BIG 16:9 VIDEO + OUTSIDE VOLUME BOX
    ========================================== */
 .longs-feed {
     height: calc(100vh - 56px);
@@ -590,18 +622,28 @@ nav .av {
     cursor: pointer;
 }
 
+/* Row containing video + outside volume box */
+.long-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: min(1120px, 94vw);
+    max-height: calc(100vh - 100px);
+}
+
 .long-media {
     position: relative;
-    width: min(1040px, 92vw);
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
     aspect-ratio: 16 / 9;
-    height: auto;
-    max-height: calc(100vh - 110px);
+    max-height: calc(100vh - 100px);
     border-radius: 16px;
     overflow: hidden;
     background: #000;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
     border: 1px solid var(--border);
-    margin: 0 auto;
 }
 
 [data-theme="gold"] .long-media {
@@ -668,46 +710,81 @@ nav .av {
     max-width: none;
 }
 
-/* Right-side action buttons (Audio only now) */
-.long-side-actions {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 10;
+/* ==========================================
+   OUTSIDE VERTICAL VOLUME BOX (+ / BAR / % / −)
+   ========================================== */
+.long-volume-box {
+    flex: 0 0 auto;
+    align-self: center;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-}
-
-.long-action-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 6px;
+    border-radius: 14px;
     border: 1px solid var(--ac);
     background: rgba(0, 0, 0, 0.72);
     color: var(--ac);
-    font-size: 16px;
-    font-weight: 700;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.vol-btn {
+    width: 28px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--ac);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
     display: grid;
     place-items: center;
     cursor: pointer;
-    text-decoration: none;
-    backdrop-filter: blur(6px);
-    transition: .2s;
+    padding: 0;
+    transition: .15s;
 }
-.long-action-btn:hover {
+.vol-btn:hover {
     background: var(--ac);
     color: #08080a;
-    transform: scale(1.06);
+    border-color: var(--ac);
 }
 
-/* Top-left info so it never collides with YouTube controls */
+.vol-meter {
+    width: 20px;
+    height: 96px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+}
+
+.vol-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, var(--ac), var(--ac-2));
+    border-radius: 6px;
+    transition: height .15s ease;
+}
+
+.long-vol-val {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ac);
+    letter-spacing: .4px;
+}
+
+/* Top-left title overlay */
 .long-info {
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
-    padding: 16px 64px 16px 18px;
+    padding: 14px 18px;
     color: #fff;
     z-index: 4;
     pointer-events: none;
@@ -856,5 +933,9 @@ main h2 {
     main { padding: 8px 12px 40px 12px; }
     .longs-feed { height: auto; scroll-snap-type: none; padding: 12px 0; gap: 24px; }
     .long-card { height: auto; min-height: 0; padding: 0 12px; scroll-snap-align: none; }
+    .long-row { flex-direction: column; width: 100%; gap: 12px; }
     .long-media { width: 100%; max-height: none; }
+    .long-volume-box { flex-direction: row; padding: 6px 12px; }
+    .vol-meter { width: 90px; height: 16px; align-items: center; }
+    .vol-fill { height: 100% !important; width: var(--vol, 100%); }
 }
