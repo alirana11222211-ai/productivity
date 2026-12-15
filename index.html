@@ -16,7 +16,7 @@
 </head>
 
 <body data-theme="gold">
-    <header>
+    <header id="main-header">
         <div class="header-left">
             <button class="ib" aria-label="Toggle Sidebar" onclick="document.body.classList.toggle('mini')">☰</button>
             <span class="logo" onclick="go('home')">Miderz</span>
@@ -33,6 +33,13 @@
         </form>
 
         <div class="header-right">
+            <!-- Mobile-only compact search icon -->
+            <button class="ib mobile-search-btn" aria-label="Open Search" onclick="toggleMobileSearch()">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                </svg>
+            </button>
             <a href="about.html" class="mission-btn" title="Our Mission / Manifesto">Mission</a>
             <button class="theme-btn" id="theme-btn" onclick="cycleTheme()" title="Switch Theme (Gold / White / Black)">
                 <span id="theme-icon">🟡</span>
@@ -45,16 +52,25 @@
         <main id="main"></main>
     </div>
 
+    <!-- FOUNDER / STARTUP BLUEPRINT MODAL -->
+    <div class="modal-backdrop" id="founder-modal" onclick="closeFounderModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeFounderModal()">✕</button>
+            <div id="founder-modal-content"></div>
+        </div>
+    </div>
+
     <script src="data.js"></script>
     <script>
         const $ = s => document.querySelector(s);
         const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
-        let D = window.MIDERZ || { channels: [], videos: [] };
+        let D = window.MIDERZ || { channels: [], videos: [], founders: [] };
         let view = 'home', cat = 'All', chan = '';
         let showAllChannels = false;
         let longIndex = 0;
         let longVolume = 100;
+        let founderFilter = 'all';
 
         /* 3-THEME CYCLER — BILLIONAIRE GOLD DEFAULT */
         const THEMES = ['gold', 'white', 'black'];
@@ -83,6 +99,14 @@
             applyTheme(saved);
         }
 
+        function toggleMobileSearch() {
+            const hdr = $('#main-header');
+            hdr.classList.toggle('mobile-search-open');
+            if (hdr.classList.contains('mobile-search-open')) {
+                setTimeout(() => $('#q').focus(), 60);
+            }
+        }
+
         function go(v, c) {
             view = v;
             chan = c || '';
@@ -105,6 +129,13 @@
 
         function goSubscriptions() {
             view = 'subs';
+            document.body.classList.remove('longs-mode');
+            render();
+            scrollTo(0, 0);
+        }
+
+        function goStartups() {
+            view = 'startups';
             document.body.classList.remove('longs-mode');
             render();
             scrollTo(0, 0);
@@ -220,6 +251,13 @@
 
         const av = n => `<span class="av">${esc(n[0])}</span>`;
 
+        function highlightText(text) {
+            const safe = esc(text);
+            return safe
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="hl">$1</strong>')
+                .replace(/\{(.*?)\}/g, '<span class="hl-company">$1</span>');
+        }
+
         const cards = l => l.length
             ? '<div class="grid">' + l.map(v => `
                 <button class="card" onclick="play(${D.videos.indexOf(v)})">
@@ -234,6 +272,113 @@
                 </button>
             `).join('') + '</div>'
             : '<p class="mut">No videos here yet.</p>';
+
+        function renderFoundersGrid() {
+            const list = (D.founders || []).filter(f => {
+                if (founderFilter === 'all') return true;
+                return f.category === founderFilter;
+            });
+
+            return `
+                <div class="founder-tabs">
+                    <button class="${founderFilter === 'all' ? 'on' : ''}" onclick="setFounderFilter('all')">All Founders</button>
+                    <button class="${founderFilter === 'youtube' ? 'on' : ''}" onclick="setFounderFilter('youtube')">YouTube / Creators</button>
+                    <button class="${founderFilter === 'tech' ? 'on' : ''}" onclick="setFounderFilter('tech')">Tech & Startups</button>
+                </div>
+                <div class="founder-grid">
+                    ${list.map((f) => {
+                        const realIdx = D.founders.indexOf(f);
+                        return `
+                            <div class="founder-card" onclick="openFounder(${realIdx})">
+                                <div class="founder-top">
+                                    <div class="founder-av">${esc(f.badge)}</div>
+                                    <div class="founder-title">
+                                        <b>${esc(f.name)}</b>
+                                        <small>${esc(f.role)}</small>
+                                    </div>
+                                </div>
+                                <div class="founder-company-line">
+                                    <span class="founder-company">${esc(f.company)}</span>
+                                    <span class="founder-worth">${esc(f.netWorth)}</span>
+                                </div>
+                                <div class="founder-actions">
+                                    <button class="founder-btn" onclick="event.stopPropagation(); openFounder(${realIdx})">Full Blueprint</button>
+                                    <button class="founder-btn outline" onclick="event.stopPropagation(); openFounder(${realIdx}, true)">Story & Struggle</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function setFounderFilter(catName) {
+            founderFilter = catName;
+            render();
+        }
+
+        function openFounder(idx, focusStruggle = false) {
+            const f = (D.founders || [])[idx];
+            if (!f) return;
+
+            $('#founder-modal-content').innerHTML = `
+                <div class="fm-header">
+                    <div class="fm-badge">${esc(f.badge)}</div>
+                    <div>
+                        <div class="fm-tag">${esc(f.tag)} · <span class="hl-company">${esc(f.company)}</span></div>
+                        <h2>${esc(f.name)}</h2>
+                        <p class="fm-role">${esc(f.role)} · Net Worth: <b>${esc(f.netWorth)}</b></p>
+                    </div>
+                </div>
+
+                <div class="fm-grid">
+                    <div class="fm-block ${focusStruggle ? 'highlight' : ''}">
+                        <span class="fm-num">01 // THE STRUGGLE</span>
+                        <h4>Origin & Early Hardship</h4>
+                        <p>${highlightText(f.struggle)}</p>
+                    </div>
+
+                    <div class="fm-block ${focusStruggle ? 'highlight' : ''}">
+                        <span class="fm-num red">02 // THE FAILURE</span>
+                        <h4>Lowest Point</h4>
+                        <p>${highlightText(f.failure)}</p>
+                    </div>
+
+                    <div class="fm-block">
+                        <span class="fm-num">03 // THE TURNING POINT</span>
+                        <h4>What Changed Everything</h4>
+                        <p>${highlightText(f.turning)}</p>
+                    </div>
+
+                    <div class="fm-block">
+                        <span class="fm-num">04 // THE BUSINESS MODEL</span>
+                        <h4>How the Money Was Made</h4>
+                        <p>${highlightText(f.model)}</p>
+                    </div>
+
+                    <div class="fm-block">
+                        <span class="fm-num">05 // REAL DATA & SCALE</span>
+                        <h4>Proof & Numbers</h4>
+                        <p>${highlightText(f.data)}</p>
+                    </div>
+
+                    <div class="fm-block good">
+                        <span class="fm-num">06 // THE OPERATOR LESSON</span>
+                        <h4>Life Blueprint Takeaway</h4>
+                        <p>${highlightText(f.lesson)}</p>
+                    </div>
+                </div>
+            `;
+
+            $('#founder-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFounderModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            $('#founder-modal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
 
         function renderLongs() {
             renderSidebar();
@@ -410,10 +555,10 @@
                     <span class="chan-name">Subscriptions</span>
                 </button>
 
-                <a href="about.html" class="nav-link-btn" title="Our Mission">
-                    <span class="nav-ico">◈</span>
-                    <span class="chan-name">Mission</span>
-                </a>
+                <button class="${view === 'startups' ? 'on' : ''}" onclick="goStartups()" title="Startups & Founders">
+                    <span class="nav-ico">💰</span>
+                    <span class="chan-name">Startups</span>
+                </button>
 
                 <div class="nav-divider"></div>
                 <div class="channels-head">
@@ -458,6 +603,17 @@
                     </div>
                 `).join('');
                 $('#main').innerHTML = `<h2>Subscriptions</h2><div class="sub-list">${allChans}</div>`;
+                return;
+            }
+
+            if (view === 'startups') {
+                $('#main').innerHTML = `
+                    <div class="startups-head">
+                        <h2>Startups & Billionaire Blueprints</h2>
+                        <p class="mut">Real struggles, failures, turning points, business models, and operator lessons — in plain language.</p>
+                    </div>
+                    ${renderFoundersGrid()}
+                `;
                 return;
             }
 
