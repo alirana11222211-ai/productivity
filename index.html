@@ -4,7 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Miderz</title>
+    <title>Miderz — Executive Knowledge Library</title>
+    <meta name="description" content="Curated high-signal podcasts, startup lectures, and frameworks from world-class founders and thinkers.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2308080a'/><text x='50' y='70' font-size='64' font-family='Georgia,serif' font-weight='bold' fill='%23d4af37' text-anchor='middle'>M</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +21,7 @@
         </div>
 
         <form class="search-form" id="search-form" onsubmit="event.preventDefault(); view='home'; document.body.classList.remove('longs-mode'); render();">
-            <input id="q" placeholder="Search videos or channels..." oninput="if(view!=='home'){view='home';document.body.classList.remove('longs-mode');} render();">
+            <input id="q" placeholder="Search videos, guests, topics, #hashtags..." oninput="if(view!=='home'){view='home';document.body.classList.remove('longs-mode');} render();">
             <button class="sb" type="submit" aria-label="Search">
                 <svg viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="7"></circle>
@@ -30,6 +31,7 @@
         </form>
 
         <div class="header-right">
+            <a href="about.html" class="mission-btn" title="Our Mission / Manifesto">Mission</a>
             <button class="theme-btn" id="theme-btn" onclick="cycleTheme()" title="Switch Theme (Black / Gold / White)">
                 <span id="theme-icon">⚫</span>
             </button>
@@ -50,7 +52,7 @@
         let view = 'home', cat = 'All', chan = '';
         let showAllChannels = false;
         let longIndex = 0;
-        let longMuted = true;
+        let longVolume = 100;
 
         /* 3-THEME CYCLER */
         const THEMES = ['black', 'gold', 'white'];
@@ -112,18 +114,54 @@
             subs: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8.5h16v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18V8.5Z"/><path d="M6.5 6h11M8.5 3.8h7"/><path d="m10.5 11.8 3.8 2.1-3.8 2.1v-4.2Z" fill="currentColor" stroke="none"/></svg>`
         };
 
-        function embedSrc(v, autoplay = true, muted = false) {
+        function embedSrc(v, autoplay = true) {
             const base = v.id.startsWith('list:')
                 ? 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(v.id.slice(5))
                 : 'https://www.youtube.com/embed/' + encodeURIComponent(v.id);
             const params = [];
             if (autoplay) params.push('autoplay=1');
-            if (muted) params.push('mute=1');
-            params.push('playsinline=1', 'rel=0', 'enablejsapi=1');
+            params.push('playsinline=1', 'rel=0', 'enablejsapi=1', 'origin=' + encodeURIComponent(location.origin));
             return base + (base.includes('?') ? '&' : '?') + params.join('&');
         }
 
-        /* Automatic playlist thumbnail resolver via YouTube oEmbed */
+        function applyVolumeToIframes(vol) {
+            const clamped = Math.max(0, Math.min(100, Math.round(vol)));
+            document.querySelectorAll('iframe').forEach(iframe => {
+                try {
+                    iframe.contentWindow.postMessage(JSON.stringify({
+                        event: 'command',
+                        func: 'setVolume',
+                        args: [clamped]
+                    }), '*');
+                    iframe.contentWindow.postMessage(JSON.stringify({
+                        event: 'command',
+                        func: clamped === 0 ? 'mute' : 'unMute',
+                        args: []
+                    }), '*');
+                } catch (e) {}
+            });
+        }
+
+        function setLongVolume(vol) {
+            longVolume = Math.max(0, Math.min(100, Math.round(vol)));
+            applyVolumeToIframes(longVolume);
+            updateVolUI();
+        }
+
+        function changeLongVolume(delta, e) {
+            if (e) e.stopPropagation();
+            setLongVolume(longVolume + delta);
+        }
+
+        function updateVolUI() {
+            document.querySelectorAll('.vol-fill').forEach(el => {
+                el.style.height = longVolume + '%';
+            });
+            document.querySelectorAll('.long-vol-val').forEach(el => {
+                el.textContent = longVolume + '%';
+            });
+        }
+
         const playlistThumbCache = {};
         async function fetchPlaylistThumb(playlistId, imgEl) {
             if (playlistThumbCache[playlistId]) {
@@ -219,27 +257,34 @@
 
                         return `
                             <div class="long-card" data-idx="${idx}">
-                                <div class="long-media">
-                                    <div class="long-poster">
-                                        ${isList
-                                            ? `<img class="long-playlist-img" data-list="${esc(listId)}" src="${imgUrl}" onerror="this.style.display='none'" alt="">
-                                               <div class="long-fallback">▶ PLAYLIST</div>`
-                                            : `<img src="${imgUrl}" onerror="this.onerror=null;this.src='${fallback}'" alt="">`
-                                        }
-                                        <div class="long-overlay"></div>
-                                    </div>
-
-                                    <div class="long-player"></div>
-
-                                    <div class="long-side-actions">
-                                        <button class="long-action-btn long-mute-btn" onclick="toggleLongMute(event)" title="Toggle sound">🔇</button>
-                                    </div>
-
-                                    <div class="long-info">
-                                        <div class="long-channel">
-                                            ${av(v.ch)} <span>${esc(v.ch)}</span>
+                                <div class="long-row">
+                                    <div class="long-media">
+                                        <div class="long-poster">
+                                            ${isList
+                                                ? `<img class="long-playlist-img" data-list="${esc(listId)}" src="${imgUrl}" onerror="this.style.display='none'" alt="">
+                                                   <div class="long-fallback">▶ PLAYLIST</div>`
+                                                : `<img src="${imgUrl}" onerror="this.onerror=null;this.src='${fallback}'" alt="">`
+                                            }
+                                            <div class="long-overlay"></div>
                                         </div>
-                                        <h3>${esc(v.title)}</h3>
+
+                                        <div class="long-player"></div>
+
+                                        <div class="long-info">
+                                            <div class="long-channel">
+                                                ${av(v.ch)} <span>${esc(v.ch)}</span>
+                                            </div>
+                                            <h3>${esc(v.title)}</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="long-volume-box" onclick="event.stopPropagation()">
+                                        <button class="vol-btn" onclick="changeLongVolume(15, event)" aria-label="Volume up">+</button>
+                                        <div class="vol-meter">
+                                            <div class="vol-fill" style="height:${longVolume}%"></div>
+                                        </div>
+                                        <span class="long-vol-val">${longVolume}%</span>
+                                        <button class="vol-btn" onclick="changeLongVolume(-15, event)" aria-label="Volume down">−</button>
                                     </div>
                                 </div>
                             </div>
@@ -260,6 +305,7 @@
             });
 
             activateLong(0);
+            updateVolUI();
 
             const feed = $('#longs-feed');
             let scrollTimer = null;
@@ -284,26 +330,20 @@
 
             cardsEls.forEach((c, i) => {
                 const p = c.querySelector('.long-player');
-                const muteBtn = c.querySelector('.long-mute-btn');
                 if (i === idx) {
                     const v = window._longsList[i];
                     c.classList.add('playing');
-                    p.innerHTML = `<iframe src="${embedSrc(v, true, longMuted)}"
+                    p.innerHTML = `<iframe src="${embedSrc(v, true)}"
                         referrerpolicy="strict-origin-when-cross-origin"
                         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                         allowfullscreen></iframe>`;
-                    if (muteBtn) muteBtn.textContent = longMuted ? '🔇' : '🔊';
+                    setTimeout(() => applyVolumeToIframes(longVolume), 500);
                 } else {
                     c.classList.remove('playing');
                     p.innerHTML = '';
                 }
             });
-        }
-
-        function toggleLongMute(e) {
-            e.stopPropagation();
-            longMuted = !longMuted;
-            activateLong(longIndex);
+            updateVolUI();
         }
 
         function scrollLong(dir) {
@@ -318,7 +358,7 @@
             const v = D.videos[i];
             view = 'watch';
             document.body.classList.remove('longs-mode');
-            const src = embedSrc(v, true, false);
+            const src = embedSrc(v, true);
 
             $('#main').innerHTML = `
                 <div class="watch">
@@ -367,6 +407,11 @@
                     <span class="nav-ico">${ICONS.subs}</span>
                     <span class="chan-name">Subscriptions</span>
                 </button>
+
+                <a href="about.html" class="nav-link-btn" title="Our Mission">
+                    <span class="nav-ico">◈</span>
+                    <span class="chan-name">Mission</span>
+                </a>
 
                 <div class="nav-divider"></div>
                 <div class="channels-head">
@@ -427,14 +472,16 @@
             const cats = ['All', ...new Set(D.videos.map(v => v.cat))];
             const q = $('#q').value.toLowerCase();
 
+            const filtered = D.videos.filter(v => {
+                const hay = (v.title + ' ' + v.ch + ' ' + v.cat + ' ' + (v.keywords || '')).toLowerCase();
+                return (cat === 'All' || v.cat === cat) && hay.includes(q);
+            });
+
             $('#main').innerHTML = `
                 <div class="chips">
                     ${cats.map((c, i) => `<button data-i="${i}" class="${c === cat ? 'on' : ''}">${esc(c)}</button>`).join('')}
                 </div>
-            ` + cards(D.videos.filter(v =>
-                (cat === 'All' || v.cat === cat) &&
-                (v.title + v.ch).toLowerCase().includes(q)
-            ));
+            ` + cards(filtered);
 
             hydratePlaylistThumbs();
 
