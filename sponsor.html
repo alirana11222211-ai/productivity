@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sponsor Miderz — Reach Founders, CEOs & Builders</title>
+    <meta name="description" content="Partner with Miderz to reach founders, CEOs, startups, and ambitious operators focused on business, productivity, and growth.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0b03;
+            --surface: #1e1607;
+            --fg: #fff8e6;
+            --mut: #c9b072;
+            --ac: #f5c542;
+            --ac-soft: #fff0a8;
+            --startup-gold: #ffe17d;
+            --startup-gold-soft: #fff5c4;
+            --startup-glow: rgba(255, 225, 125, 0.45);
+            --line: rgba(245, 197, 66, 0.22);
+            --line-gold: rgba(255, 225, 125, 0.45);
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'Inter', -apple-system, Roboto, Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font: 15px/1.6 var(--sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(700px 420px at 0% 0%, rgba(245, 197, 66, 0.16), transparent 62%),
+                radial-gradient(700px 420px at 100% 10%, rgba(255, 232, 140, 0.10), transparent 60%),
+                radial-gradient(900px 500px at 50% 110%, rgba(212, 175, 55, 0.10), transparent 65%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--ac), transparent);
+            z-index: 100;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            height: 58px;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 11, 3, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 6px 24px rgba(245, 197, 66, 0.12);
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            background: linear-gradient(90deg, #f5c542, #fff3b0, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .back-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--mut);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color .2s;
+        }
+        .back-link:hover { color: var(--ac); }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 84px 0 62px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 18px;
+        }
+
+        .hero-kicker {
+            font-size: 11.5px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+            color: var(--startup-gold);
+            font-weight: 700;
+        }
+
+        .hero-index {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 15px;
+            color: var(--mut);
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(38px, 6.2vw, 74px);
+            font-weight: 700;
+            line-height: 1.04;
+            letter-spacing: -1.2px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 em {
+            display: block;
+            color: var(--startup-gold);
+            font-weight: 400;
+            font-style: italic;
+            font-size: 0.84em;
+            margin-top: 6px;
+        }
+
+        .hero p {
+            max-width: 660px;
+            font-size: 17px;
+            line-height: 1.65;
+            color: #e8dec5;
+            margin-bottom: 28px;
+        }
+
+        .hero p strong { color: #fff; }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            border-radius: 10px;
+            background: var(--startup-gold);
+            color: #120d02;
+            font-weight: 800;
+            font-size: 14px;
+            text-decoration: none;
+            border: 1px solid var(--startup-gold);
+            box-shadow: 0 0 24px var(--startup-glow);
+            transition: .2s;
+        }
+        .btn-gold:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--startup-gold);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            border: 1px solid var(--line-gold);
+            transition: .2s;
+        }
+        .btn-outline:hover {
+            background: rgba(255, 225, 125, 0.12);
+        }
+
+        /* Section labels */
+        .sec-label {
+            font-size: 11.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--startup-gold);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .sec-title {
+            font-family: var(--serif);
+            font-size: clamp(26px, 3.6vw, 36px);
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -0.4px;
+        }
+
+        section.block {
+            padding: 64px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        /* Audience stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 22px 20px;
+            transition: border-color .2s ease, transform .2s ease;
+        }
+        .stat-card:hover {
+            border-color: var(--startup-gold);
+            transform: translateY(-3px);
+        }
+
+        .stat-card small {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--mut);
+            margin-bottom: 6px;
+        }
+
+        .stat-card b {
+            font-family: var(--serif);
+            font-size: 26px;
+            color: var(--startup-gold);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-card span {
+            font-size: 13px;
+            color: #dcd2b8;
+        }
+
+        /* Why audience */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .why-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--startup-gold);
+            border-radius: 12px;
+            padding: 22px 20px;
+        }
+
+        .why-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .why-card p {
+            font-size: 14px;
+            color: var(--mut);
+            line-height: 1.58;
+        }
+
+        /* Packages */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .pkg-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+        }
+
+        .pkg-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--startup-gold);
+        }
+
+        .pkg-card.featured {
+            border-color: var(--startup-gold);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55), 0 0 30px var(--startup-glow);
+        }
+
+        .pkg-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: var(--startup-gold);
+            color: #120d02;
+        }
+
+        .pkg-card h3 {
+            font-family: var(--serif);
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .pkg-price {
+            font-size: 14px;
+            color: var(--startup-gold-soft);
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .pkg-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex: 1;
+        }
+
+        .pkg-list li {
+            font-size: 13.8px;
+            color: #e5dcc6;
+            display: flex;
+            gap: 8px;
+            line-height: 1.45;
+        }
+
+        .pkg-list li::before {
+            content: "✓";
+            color: var(--startup-gold);
+            font-weight: 800;
+            flex: none;
+        }
+
+        .pkg-btn {
+            display: inline-flex;
+            justify-content: center;
+            padding: 11px 16px;
+            border-radius: 9px;
+            border: 1px solid var(--startup-gold);
+            background: transparent;
+            color: var(--startup-gold);
+            font-weight: 800;
+            font-size: 13px;
+            text-decoration: none;
+            transition: .2s;
+        }
+        .pkg-btn:hover, .pkg-card.featured .pkg-btn {
+            background: var(--startup-gold);
+            color: #120d02;
+        }
+
+        /* Ideal sponsors */
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-pill {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--startup-gold-soft);
+            border: 1px solid var(--line-gold);
+            background: rgba(255, 225, 125, 0.08);
+            padding: 7px 14px;
+            border-radius: 999px;
+        }
+
+        /* Contact Box */
+        .contact-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            padding: 34px 32px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255, 225, 125, 0.14), var(--surface) 55%);
+            border: 1px solid var(--startup-gold);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .contact-box h2 {
+            font-family: var(--serif);
+            font-size: clamp(22px, 3vw, 30px);
+            margin-bottom: 6px;
+        }
+
+        .contact-box p {
+            color: var(--mut);
+            font-size: 14.5px;
+        }
+
+        .contact-box p b {
+            color: #fff;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 26px 0 54px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--mut);
+        }
+
+        @media(max-width: 700px) {
+            header { padding: 0 16px; }
+            .wrap { padding: 0 16px; }
+            .hero { padding: 52px 0 44px; }
+            section.block { padding: 44px 0; }
+            .contact-box { padding: 24px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">MIDERZ</a>
+        <a href="index.html" class="back-link">← Return to Library</a>
+    </header>
+
+    <div class="wrap">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-top">
+                <span class="hero-kicker">Sponsorship & Partnerships</span>
+                <span class="hero-index">Media Kit · 2026</span>
+            </div>
+
+            <h1>
+                Put Your Brand in Front of
+                <em>Founders, CEOs &amp; Builders.</em>
+            </h1>
+
+            <p>
+                Miderz is a curated executive knowledge terminal built for <strong>founders, startup teams, CEOs, and ambitious operators</strong>. Our audience doesn't scroll for entertainment — they come here to study business models, productivity, startups, and mental performance.
+            </p>
+
+            <div class="hero-cta-row">
+                <a href="mailto:sponsors@minderz.org?subject=Sponsor%20Miderz" class="btn-gold">Become a Sponsor →</a>
+                <a href="#packages" class="btn-outline">View Packages</a>
+            </div>
+        </section>
+
+        <!-- AUDIENCE -->
+        <section class="block">
+            <div class="sec-label">01 // Who You Reach</div>
+            <h2 class="sec-title">High-intent audience. Zero junk traffic.</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <small>Primary Audience</small>
+                    <b>Founders &amp; CEOs</b>
+                    <span>Operators building startups, agencies, and online businesses.</span>
+                </div>
+                <div class="stat-card">
+                    <small>Core Topics</small>
+                    <b>Startups · Business</b>
+                    <span>Fundraising, product-market fit, sales, scaling, leadership.</span>
+                </div>
+                <div class="stat-card">
+                    <small>Secondary Focus</small>
+                    <b>Productivity &amp; Health</b>
+                    <span>Deep work, focus systems, sleep, dopamine, endurance.</span>
+                </div>
+                <div class="stat-card">
+                    <small>Content Style</small>
+                    <b>Long-Form Signal</b>
+                    <span>Curated podcasts, lectures, and founder blueprints — no short-form fluff.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY SPONSOR -->
+        <section class="block">
+            <div class="sec-label">02 // Why Miderz</div>
+            <h2 class="sec-title">Built for alignment, not random impressions.</h2>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <h3>Zero Distraction Environment</h3>
+                    <p>Visitors are in "study mode" — watching full podcasts, founder breakdowns, and business blueprints without algorithmic noise.</p>
+                </div>
+                <div class="why-card">
+                    <h3>High-Value Decision Makers</h3>
+                    <p>Our users make buying decisions for software, tools, finance, learning, and growth services.</p>
+                </div>
+                <div class="why-card">
+                    <h3>Native, Tasteful Integration</h3>
+                    <p>We place sponsors inside clean cards, sidebar slots, or Blueprint stories — matching the premium look of the site.</p>
+                </div>
+                <div class="why-card">
+                    <h3>Direct Signal</h3>
+                    <p>No popups, no trick clicks. Only brands that genuinely help founders and teams execute better.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PACKAGES -->
+        <section class="block" id="packages">
+            <div class="sec-label">03 // Sponsorship Packages</div>
+            <h2 class="sec-title">Simple placements for serious brands.</h2>
+
+            <div class="packages">
+                <!-- Starter -->
+                <div class="pkg-card">
+                    <h3>Signal Slot</h3>
+                    <div class="pkg-price">Founding Partner Rate — Contact for pricing</div>
+                    <ul class="pkg-list">
+                        <li>Featured sponsor card in sidebar or Home</li>
+                        <li>1 dedicated mention in a Startup / Blueprint story</li>
+                        <li>Direct link (do-follow optional on request)</li>
+                        <li>Monthly performance summary</li>
+                    </ul>
+                    <a href="mailto:sponsors@minderz.org?subject=Signal%20Slot%20Sponsorship" class="pkg-btn">Inquire</a>
+                </div>
+
+                <!-- Growth (Featured) -->
+                <div class="pkg-card featured">
+                    <span class="pkg-badge">Popular</span>
+                    <h3>Executive Partner</h3>
+                    <div class="pkg-price">Custom Monthly / Quarterly</div>
+                    <ul class="pkg-list">
+                        <li>Top placement across Home &amp; Startups sections</li>
+                        <li>Dedicated sponsored Blueprint / Founder Story</li>
+                        <li>Logo inside curated Sponsor page &amp; footer</li>
+                        <li>Sponsored mention in Longs feed intro card</li>
+                        <li>Priority renewal &amp; custom landing page link</li>
+                    </ul>
+                    <a href="mailto:sponsors@minderz.org?subject=Executive%20Partner%20Sponsorship" class="pkg-btn">Become Partner</a>
+                </div>
+
+                <!-- Custom -->
+                <div class="pkg-card">
+                    <h3>Custom / Launch Deal</h3>
+                    <div class="pkg-price">Product launches · Courses · Tools</div>
+                    <ul class="pkg-list">
+                        <li>Co-branded Blueprint or Founder Case Study</li>
+                        <li>Newsletter / update spot when launched</li>
+                        <li>Short founder-focused product breakdown</li>
+                        <li>Built around your launch timing</li>
+                    </ul>
+                    <a href="mailto:sponsors@minderz.org?subject=Custom%20Sponsorship%20Idea" class="pkg-btn">Discuss Idea</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- IDEAL SPONSORS -->
+        <section class="block">
+            <div class="sec-label">04 // Best Fit Partners</div>
+            <h2 class="sec-title">Who gets the most value here</h2>
+
+            <div class="tags-row">
+                <span class="tag-pill">B2B SaaS &amp; Founder Tools</span>
+                <span class="tag-pill">Startup Banking &amp; Finance</span>
+                <span class="tag-pill">Cloud / Hosting / AI APIs</span>
+                <span class="tag-pill">Productivity &amp; Deep Work Apps</span>
+                <span class="tag-pill">Business Books &amp; Courses</span>
+                <span class="tag-pill">Legal &amp; Incorporation Services</span>
+                <span class="tag-pill">Hiring &amp; Remote Teams</span>
+                <span class="tag-pill">Health &amp; Performance Supplements</span>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="block" style="border-bottom:0">
+            <div class="contact-box">
+                <div>
+                    <h2>Ready to reach serious builders?</h2>
+                    <p>
+                        Email <b>sponsors@minderz.org</b> with your product, target audience, and preferred package.
+                    </p>
+                </div>
+                <a href="mailto:sponsors@minderz.org?subject=Miderz%20Sponsorship%20Inquiry" class="btn-gold">Email sponsors@minderz.org →</a>
+            </div>
+        </section>
+
+        <footer>
+            <span>Miderz — Executive Knowledge Library</span>
+            <span>Sponsorships &amp; Partnerships · Built by Abdul Aleem</span>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
