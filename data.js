@@ -1,6 +1,6 @@
 window.MIDERZ = {
     channels: [
-        ["Raj Shamani", "Business", "https://www.youtube.com/@rajshamani"  verified: true ],
+        ["Raj Shamani", "Business", "https://www.youtube.com/@rajshamani"],
         ["Nikhil Kamath", "Business", "https://www.youtube.com/@nikhil.kamath"],
         ["Alex Hormozi", "Business", "https://www.youtube.com/@AlexHormozi"],
         ["Y Combinator", "Startups", "https://www.youtube.com/@ycombinator"],
