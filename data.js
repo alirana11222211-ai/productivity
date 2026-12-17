@@ -15,9 +15,6 @@ window.MIDERZ = {
 
     videos: [
         // Raj Shamani
-        ["X7utxgBSWS4", "Figuring Out Ep. 558", "Raj Shamani", "Business",
-         "raj shamani, figuring out 558, business podcast india, entrepreneur interview, startup talk"],
-
         ["list:PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ", "Figuring Out: full episodes playlist", "Raj Shamani", "Business",
          "raj shamani playlist, figuring out full episodes, indian business podcast, founder interviews", "X7utxgBSWS4"],
 
