@@ -8,34 +8,41 @@ window.MIDERZ = {
         ["Andrew Huberman", "Body & Health", "https://www.youtube.com/@hubermanlab"],
         ["TED", "Mindset", "https://www.youtube.com/@TED"],
         ["Stanford", "Mindset", "https://www.youtube.com/@stanford"],
-        ["Qiskit", "Quantum & Tech", "https://www.youtube.com/@qiskit"]
+        ["Qiskit", "Quantum & Tech", "https://www.youtube.com/@qiskit"],
+        ["Tori Trades", "Finance & Trading", "https://www.youtube.com/@ToriTrades"],
+        ["Cleo Abram", "Future Tech & Science", "https://www.youtube.com/@CleoAbram"]
     ].map(([name, cat, url]) => ({ name, cat, url })),
 
     videos: [
+        // Raj Shamani
         ["X7utxgBSWS4", "Figuring Out Ep. 558", "Raj Shamani", "Business",
          "raj shamani, figuring out 558, business podcast india, entrepreneur interview, startup talk"],
 
         ["list:PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ", "Figuring Out: full episodes playlist", "Raj Shamani", "Business",
          "raj shamani playlist, figuring out full episodes, indian business podcast, founder interviews", "X7utxgBSWS4"],
 
+        // Alex Hormozi
         ["UDBkiBnMrHs", "Why Passion Isn't Enough for Success", "Alex Hormozi", "Business",
          "alex hormozi, passion vs skill, business success, entrepreneurship motivation, scaling business"],
 
         ["DiQ3N8F1Hl8", "Product and Brand over Sales", "Alex Hormozi", "Business",
          "alex hormozi product, brand building, sales vs brand, business growth, offer creation"],
 
+        // Ali Abdaal
         ["SVpt3d4EC4I", "Productivity Systems That Scale", "Ali Abdaal", "Productivity",
          "ali abdaal productivity, study system, deep work, focus routine, time management"],
 
         ["PCtQ6sipdqA", "Deep Work & Focus Frameworks", "Ali Abdaal", "Productivity",
          "deep work, focus framework, ali abdaal, productivity tips, distraction free"],
 
+        // Andrew Huberman
         ["23t_ynq2tmk", "Optimizing Workspace for Productivity, Focus & Creativity", "Andrew Huberman", "Body & Health",
          "andrew huberman workspace, productivity focus, neuroscience, dopamine, creativity"],
 
         ["QmOF0crdyRU", "Controlling Your Dopamine For Motivation, Focus & Satisfaction", "Andrew Huberman", "Body & Health",
          "huberman dopamine, motivation science, focus optimization, neuroscience podcast, habits"],
 
+        // Y Combinator
         ["ZoqgAy3h4OM", "How and why to start a startup", "Y Combinator", "Startups",
          "y combinator startup, how to start business, startup school, founder advice, silicon valley"],
 
@@ -60,6 +67,7 @@ window.MIDERZ = {
         ["2_IpVq6vKR0", "Startup mechanics", "Y Combinator", "Startups",
          "startup mechanics, yc lecture, business operations, founder basics, startup 101"],
 
+        // TED
         ["qp0HIF3SfI4", "How great leaders inspire action (Simon Sinek)", "TED", "Business",
          "simon sinek, start with why, leadership ted talk, inspire action, business leadership"],
 
@@ -87,10 +95,11 @@ window.MIDERZ = {
         ["RcGyVTAoXEU", "How to make stress your friend (Kelly McGonigal)", "TED", "Body & Health",
          "kelly mcgonigal stress, stress mindset, health psychology, ted stress management"],
 
+        // Stanford
         ["UF8uR6Z6KLc", "Steve Jobs: 2005 Stanford commencement speech", "Stanford", "Mindset",
          "steve jobs stanford speech, stay hungry stay foolish, commencement speech, apple founder advice"],
 
-        /* ================= QISKIT — QUANTUM & TECH ================= */
+        // Qiskit
         ["list:PLOFEBzvs-VvoZxe2ClFy27yOt6VzsTEJK", "Quantum Computing in Practice (Full Playlist)", "Qiskit", "Quantum & Tech",
          "qiskit, quantum computing in practice, olivia lanes, ibm quantum, quantum circuits, 100 qubits", "FrXQkJIbO3w"],
 
@@ -113,7 +122,63 @@ window.MIDERZ = {
          "qiskit, quantum computing practice, ibm quantum, olivia lanes, quantum hardware"],
 
         ["7cbNnxDHqeQ", "Quantum Computing in Practice — Part 7", "Qiskit", "Quantum & Tech",
-         "qiskit, quantum computing practice, ibm quantum, olivia lanes, quantum applications"]
+         "qiskit, quantum computing practice, ibm quantum, olivia lanes, quantum applications"],
+
+        // Tori Trades
+        ["yHAC0xtBR2Q", "Tori Trades — Video 1", "Tori Trades", "Finance & Trading",
+         "tori trades, trading, stocks, finance, market analysis, price action"],
+        ["zai2jojP1hY", "Tori Trades — Video 2", "Tori Trades", "Finance & Trading",
+         "tori trades, trading strategy, day trading, technical analysis, market trends"],
+        ["PnIkSLm2yRk", "Tori Trades — Video 3", "Tori Trades", "Finance & Trading",
+         "tori trades, stock market, trading psychology, risk management, investing"],
+        ["W_zXskvHimM", "Tori Trades — Video 4", "Tori Trades", "Finance & Trading",
+         "tori trades, trading setup, candlestick patterns, chart analysis, forex"],
+        ["TuXOgkcYw9E", "Tori Trades — Video 5", "Tori Trades", "Finance & Trading",
+         "tori trades, trade review, live trading, market structure, discipline"],
+        ["LpXZBXySIZA", "Tori Trades — Video 6", "Tori Trades", "Finance & Trading",
+         "tori trades, day trading tips, scalping, support resistance, trading plan"],
+        ["qLtq73bTPBA", "Tori Trades — Video 7", "Tori Trades", "Finance & Trading",
+         "tori trades, trend following, momentum stocks, breakout trading, trader mindset"],
+        ["Y8efWZ2M1y8", "Tori Trades — Video 8", "Tori Trades", "Finance & Trading",
+         "tori trades, stock setups, entry exit strategy, trading education, profit"],
+        ["G29LbG1Xkvw", "Tori Trades — Video 9", "Tori Trades", "Finance & Trading",
+         "tori trades, market recap, volume analysis, swing trading, trading routine"],
+        ["1JiU2KJG3J8", "Tori Trades — Video 10", "Tori Trades", "Finance & Trading",
+         "tori trades, trading mistakes, how to trade, risk reward, beginners"],
+        ["iwkVnBLyENA", "Tori Trades — Video 11", "Tori Trades", "Finance & Trading",
+         "tori trades, intraday trading, chart patterns, trade execution, consistency"],
+        ["eLaFH2ShrLg", "Tori Trades — Video 12", "Tori Trades", "Finance & Trading",
+         "tori trades, trading plan, stock analysis, market psychology, strategy"],
+        ["cffkDcYo5n4", "Tori Trades — Video 13", "Tori Trades", "Finance & Trading",
+         "tori trades, trading indicators, moving averages, price levels, trends"],
+        ["HHU4nnx2sII", "Tori Trades — Video 14", "Tori Trades", "Finance & Trading",
+         "tori trades, day trader, trading journal, mindset, capital"],
+        ["ipUbsQZWFIU", "Tori Trades — Video 15", "Tori Trades", "Finance & Trading",
+         "tori trades, market analysis, watchlist, trade planning, stocks"],
+        ["WoY_tI10jCs", "Tori Trades — Video 16", "Tori Trades", "Finance & Trading",
+         "tori trades, trading lessons, breakout setup, stop loss, discipline"],
+        ["cf1W5dK7srQ", "Tori Trades — Video 17", "Tori Trades", "Finance & Trading",
+         "tori trades, scalping stocks, intraday moves, technicals, trend"],
+        ["H8B5ujLnU-8", "Tori Trades — Video 18", "Tori Trades", "Finance & Trading",
+         "tori trades, how to read charts, candlesticks, trading patterns, risk"],
+        ["Uqk1ingBpf8", "Tori Trades — Video 19", "Tori Trades", "Finance & Trading",
+         "tori trades, live trade, breakdown setup, market flow, trading edge"],
+        ["fGi45FCud8s", "Tori Trades — Video 20", "Tori Trades", "Finance & Trading",
+         "tori trades, stock trading strategies, momentum, entries, exits"],
+
+        // Cleo Abram
+        ["7ARBJQn6QkM", "Cleo Abram — Future Tech 1", "Cleo Abram", "Future Tech & Science",
+         "cleo abram, future tech, science explained, huge if true, technology"],
+        ["oX7OduG1YmI", "Cleo Abram — Future Tech 2", "Cleo Abram", "Future Tech & Science",
+         "cleo abram, science video, future inventions, tech news, explained"],
+        ["C0gErQtnNFE", "Cleo Abram — Future Tech 3", "Cleo Abram", "Future Tech & Science",
+         "cleo abram, huge if true, future science, innovation, tech explainer"],
+        ["0OXaanDHENI", "Cleo Abram — Future Tech 4", "Cleo Abram", "Future Tech & Science",
+         "cleo abram, space, robotics, future tech, science documentary"],
+        ["GZ5yON9Bhpk", "Cleo Abram — Future Tech 5", "Cleo Abram", "Future Tech & Science",
+         "cleo abram, tech explained, future of energy, science deep dive"],
+        ["e3fz3dqhN44", "Cleo Abram — Future Tech 6", "Cleo Abram", "Future Tech & Science",
+         "cleo abram, future of AI, biotech, science explained, future world"]
     ].map(([id, title, ch, cat, keywords, cover]) => ({
         id, title, ch, cat,
         keywords: keywords || '',
