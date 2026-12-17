@@ -1,5 +1,6 @@
 window.MIDERZ = {
     channels: [
+        ["Qiskit", "Quantum & Tech", "https://www.youtube.com/@qiskit"]
         ["Raj Shamani", "Business", "https://www.youtube.com/@rajshamani"],
         ["Nikhil Kamath", "Business", "https://www.youtube.com/@nikhil.kamath"],
         ["Alex Hormozi", "Business", "https://www.youtube.com/@AlexHormozi"],
@@ -11,6 +12,19 @@ window.MIDERZ = {
     ].map(([name, cat, url]) => ({ name, cat, url })),
 
     videos: [
+                // Qiskit — Quantum Computing & Coding
+        ["list:PLOFEBzvs-VvoZxe2ClFy27yOt6VzsTEJK", "Quantum Computing in Practice", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum computing in practice, olivia lanes, ibm quantum, quantum circuits, 100 qubits", "kniiVC538nY"],
+
+        ["list:PLOFEBzvs-Vvq", "Understanding Quantum Information & Computation", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum information, quantum computation, john watrous, quantum algorithms, linear algebra", ""],
+
+        ["list:PLOFEBzvs-VvoZxe2ClFy27yOt6VzsTEJK", "Qiskit — Quantum Computing Playlist", "Qiskit", "Quantum & Tech",
+         "qiskit playlist, quantum computing course, ibm quantum, quantum programming, qiskit tutorial", ""],
+
+        ["kniiVC538nY", "Your First Quantum Experiment", "Qiskit", "Quantum & Tech",
+         "qiskit first experiment, quantum computing practice, olivia lanes, ibm quantum, two-spin ising"],
+        
         ["X7utxgBSWS4", "Figuring Out Ep. 558", "Raj Shamani", "Business",
          "raj shamani, figuring out 558, business podcast india, entrepreneur interview, startup talk"],
 
