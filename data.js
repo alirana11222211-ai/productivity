@@ -7,11 +7,12 @@ window.MIDERZ = {
         ["Ali Abdaal", "Productivity", "https://www.youtube.com/@aliabdaal"],
         ["Andrew Huberman", "Body & Health", "https://www.youtube.com/@hubermanlab"],
         ["TED", "Mindset", "https://www.youtube.com/@TED"],
-        ["Stanford", "Mindset", "https://www.youtube.com/@stanford"]
+        ["Stanford", "Mindset", "https://www.youtube.com/@stanford"],
+        ["Qiskit", "Quantum & Tech", "https://www.youtube.com/@qiskit"]
     ].map(([name, cat, url]) => ({ name, cat, url })),
 
     videos: [
-          ["X7utxgBSWS4", "Figuring Out Ep. 558", "Raj Shamani", "Business",
+        ["X7utxgBSWS4", "Figuring Out Ep. 558", "Raj Shamani", "Business",
          "raj shamani, figuring out 558, business podcast india, entrepreneur interview, startup talk"],
 
         ["list:PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ", "Figuring Out: full episodes playlist", "Raj Shamani", "Business",
@@ -87,7 +88,32 @@ window.MIDERZ = {
          "kelly mcgonigal stress, stress mindset, health psychology, ted stress management"],
 
         ["UF8uR6Z6KLc", "Steve Jobs: 2005 Stanford commencement speech", "Stanford", "Mindset",
-         "steve jobs stanford speech, stay hungry stay foolish, commencement speech, apple founder advice"]
+         "steve jobs stanford speech, stay hungry stay foolish, commencement speech, apple founder advice"],
+
+        /* ================= QISKIT — QUANTUM & TECH ================= */
+        ["list:PLOFEBzvs-VvoZxe2ClFy27yOt6VzsTEJK", "Quantum Computing in Practice (Full Playlist)", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum computing in practice, olivia lanes, ibm quantum, quantum circuits, 100 qubits", "FrXQkJIbO3w"],
+
+        ["FrXQkJIbO3w", "Quantum Computing in Practice — Part 1", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum computing, ibm quantum, quantum circuits, olivia lanes, quantum tutorial"],
+
+        ["sVRpKhCfKRI", "Quantum Computing in Practice — Part 2", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum computing practice, ibm quantum, olivia lanes, quantum programming"],
+
+        ["NTplT4WnNbk", "Quantum Computing in Practice — Part 3", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum computing practice, ibm quantum, quantum circuits, olivia lanes"],
+
+        ["P3s7TIMIvZ0", "Quantum Computing in Practice — Part 4", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum computing practice, ibm quantum, olivia lanes, quantum algorithms"],
+
+        ["33QmsXhIlpU", "Quantum Computing in Practice — Part 5", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum computing practice, ibm quantum, olivia lanes, error mitigation"],
+
+        ["BiKpHaev0XI", "Quantum Computing in Practice — Part 6", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum computing practice, ibm quantum, olivia lanes, quantum hardware"],
+
+        ["7cbNnxDHqeQ", "Quantum Computing in Practice — Part 7", "Qiskit", "Quantum & Tech",
+         "qiskit, quantum computing practice, ibm quantum, olivia lanes, quantum applications"]
     ].map(([id, title, ch, cat, keywords, cover]) => ({
         id, title, ch, cat,
         keywords: keywords || '',
