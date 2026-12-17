@@ -1,6 +1,5 @@
 window.MIDERZ = {
     channels: [
-        ["Qiskit", "Quantum & Tech", "https://www.youtube.com/@qiskit"]
         ["Raj Shamani", "Business", "https://www.youtube.com/@rajshamani"],
         ["Nikhil Kamath", "Business", "https://www.youtube.com/@nikhil.kamath"],
         ["Alex Hormozi", "Business", "https://www.youtube.com/@AlexHormozi"],
@@ -12,9 +11,7 @@ window.MIDERZ = {
     ].map(([name, cat, url]) => ({ name, cat, url })),
 
     videos: [
-               
-        
-        ["X7utxgBSWS4", "Figuring Out Ep. 558", "Raj Shamani", "Business",
+          ["X7utxgBSWS4", "Figuring Out Ep. 558", "Raj Shamani", "Business",
          "raj shamani, figuring out 558, business podcast india, entrepreneur interview, startup talk"],
 
         ["list:PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ", "Figuring Out: full episodes playlist", "Raj Shamani", "Business",
