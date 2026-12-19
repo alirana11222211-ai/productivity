@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Miderz — Executive Knowledge Library</title>
+    <title>Minderz — Executive Knowledge Library</title>
     <meta name="google-site-verification" content="NtTk0q8JEMN_2fpPKkmUA93yMEhMZCjZv3kuFHH6GBk" />
     <meta name="description" content="Curated high-signal podcasts, startup lectures, and frameworks from world-class founders and thinkers.">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -20,7 +20,7 @@
     <header id="main-header">
         <div class="header-left">
             <button class="ib" aria-label="Toggle Sidebar" onclick="document.body.classList.toggle('mini')">☰</button>
-            <span class="logo" onclick="go('home')">Miderz</span>
+            <span class="logo" onclick="go('home')">Minderz</span>
         </div>
 
         <form class="search-form" id="search-form" onsubmit="event.preventDefault(); view='home'; document.body.classList.remove('longs-mode'); render();">
@@ -66,7 +66,7 @@
         const $ = s => document.querySelector(s);
         const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
-        let D = window.MIDERZ || { channels: [], videos: [], founders: [] };
+        let D = window.MINDERZ || { channels: [], videos: [], founders: [] };
         let view = 'home', cat = 'All', chan = '';
         let showAllChannels = false;
         let longIndex = 0;
@@ -86,7 +86,7 @@
             document.body.setAttribute('data-theme', current);
             const icon = document.getElementById('theme-icon');
             if (icon) icon.textContent = THEME_ICONS[current];
-            try { localStorage.setItem('miderz_theme', current); } catch (e) {}
+            try { localStorage.setItem('minderz_theme', current); } catch (e) {}
         }
 
         function cycleTheme() {
@@ -96,7 +96,7 @@
 
         function initTheme() {
             let saved = 'gold';
-            try { saved = localStorage.getItem('miderz_theme') || 'gold'; } catch (e) {}
+            try { saved = localStorage.getItem('minderz_theme') || 'gold'; } catch (e) {}
             applyTheme(saved);
         }
 
@@ -560,7 +560,7 @@
                     <span class="nav-ico">💰</span>
                     <span class="chan-name">Startups</span>
                 </button>
-                <a href="sponsor.html" class="nav-link-btn" title="Sponsor Miderz">
+                <a href="sponsor.html" class="nav-link-btn" title="Sponsor Minderz">
                     <span class="nav-ico">🤝</span>
                     <span class="chan-name">Sponsor</span>
                 </a>
