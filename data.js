@@ -1,4 +1,4 @@
-window.MIDERZ = {
+window.MINDERZ = {
     channels: [
         ["Raj Shamani", "Business", "https://www.youtube.com/@rajshamani"],
         ["Nikhil Kamath", "Business", "https://www.youtube.com/@nikhil.kamath"],
