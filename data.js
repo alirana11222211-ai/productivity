@@ -1,5 +1,6 @@
 window.MINDERZ = {
     channels: [
+        ["CodeWithHarry", "SC", "https://www.youtube.com/@CodeWithHarry"],
         ["Raj Shamani", "Business", "https://www.youtube.com/@rajshamani"],
         ["Nikhil Kamath", "Business", "https://www.youtube.com/@nikhil.kamath"],
         ["Alex Hormozi", "Business", "https://www.youtube.com/@AlexHormozi"],
