@@ -16,13 +16,26 @@ window.MINDERZ = {
     ].map(([name, cat, url]) => ({ name, cat, url })),
 
     videos: [
+        //turi Trades
+         ["cf1W5dK7srQ", "Tori Trades — Video 17", "Tori Trades", "Finance & Trading",
+         "tori trades, scalping stocks, intraday moves, technicals, trend"],
+         // Cleo Abram
+        ["7ARBJQn6QkM", "Cleo Abram — Future Tech 1", "Cleo Abram", "Future Tech & Science",
+         "cleo abram, future tech, science explained, huge if true, technology"],
+        //y combinator
+         ["ZoqgAy3h4OM", "How and why to start a startup", "Y Combinator", "Startups",
+         "y combinator startup, how to start business, startup school, founder advice, silicon valley"],
+
          // code with harry
         ["ldgl9Bd3lLg", "Linux Full Course in Hindi (2027) | Complete Linux Tutorial for Beginners & DevOps + Notes ", "CodeWithHarry", "CS",
          "alex hormozi, passion vs skill, business success, entrepreneurship motivation, scaling business"],
 //IshaVision
         ["jpo_F7G3CGM", "The Simplest Business Model You Can Make $10k/Month With", "IshaVision", "Business",
  "ishavision, simplest business model, $10k month, online business, side hustle, make money online, business model"],
-      
+          // Stanford
+        ["UF8uR6Z6KLc", "Steve Jobs: 2005 Stanford commencement speech", "Stanford", "Mindset",
+         "steve jobs stanford speech, stay hungry stay foolish, commencement speech, apple founder advice"],
+
         // Raj Shamani
         ["list:PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ", "Figuring Out: full episodes playlist", "Raj Shamani", "Business",
          "raj shamani playlist, figuring out full episodes, indian business podcast, founder interviews", "X7utxgBSWS4"],
@@ -101,10 +114,7 @@ window.MINDERZ = {
         ["RcGyVTAoXEU", "How to make stress your friend (Kelly McGonigal)", "TED", "Body & Health",
          "kelly mcgonigal stress, stress mindset, health psychology, ted stress management"],
 
-        // Stanford
-        ["UF8uR6Z6KLc", "Steve Jobs: 2005 Stanford commencement speech", "Stanford", "Mindset",
-         "steve jobs stanford speech, stay hungry stay foolish, commencement speech, apple founder advice"],
-
+    
         // Qiskit
         ["list:PLOFEBzvs-VvoZxe2ClFy27yOt6VzsTEJK", "Quantum Computing in Practice (Full Playlist)", "Qiskit", "Quantum & Tech",
          "qiskit, quantum computing in practice, olivia lanes, ibm quantum, quantum circuits, 100 qubits", "FrXQkJIbO3w"],
@@ -163,8 +173,7 @@ window.MINDERZ = {
          "tori trades, market analysis, watchlist, trade planning, stocks"],
         ["WoY_tI10jCs", "Tori Trades — Video 16", "Tori Trades", "Finance & Trading",
          "tori trades, trading lessons, breakout setup, stop loss, discipline"],
-        ["cf1W5dK7srQ", "Tori Trades — Video 17", "Tori Trades", "Finance & Trading",
-         "tori trades, scalping stocks, intraday moves, technicals, trend"],
+       
         ["H8B5ujLnU-8", "Tori Trades — Video 18", "Tori Trades", "Finance & Trading",
          "tori trades, how to read charts, candlesticks, trading patterns, risk"],
         ["Uqk1ingBpf8", "Tori Trades — Video 19", "Tori Trades", "Finance & Trading",
@@ -173,8 +182,6 @@ window.MINDERZ = {
          "tori trades, stock trading strategies, momentum, entries, exits"],
 
         // Cleo Abram
-        ["7ARBJQn6QkM", "Cleo Abram — Future Tech 1", "Cleo Abram", "Future Tech & Science",
-         "cleo abram, future tech, science explained, huge if true, technology"],
         ["oX7OduG1YmI", "Cleo Abram — Future Tech 2", "Cleo Abram", "Future Tech & Science",
          "cleo abram, science video, future inventions, tech news, explained"],
         ["C0gErQtnNFE", "Cleo Abram — Future Tech 3", "Cleo Abram", "Future Tech & Science",
