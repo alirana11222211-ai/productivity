@@ -16,22 +16,21 @@ window.MINDERZ = {
     ].map(([name, cat, url]) => ({ name, cat, url })),
 
     videos: [
-        //turi Trades
-         ["cf1W5dK7srQ", "Tori Trades — Video 17", "Tori Trades", "Finance & Trading",
-         "tori trades, scalping stocks, intraday moves, technicals, trend"],
-         // Cleo Abram
-        ["7ARBJQn6QkM", "Cleo Abram — Future Tech 1", "Cleo Abram", "Future Tech & Science",
-         "cleo abram, future tech, science explained, huge if true, technology"],
-        //y combinator
+          //y combinator
          ["ZoqgAy3h4OM", "How and why to start a startup", "Y Combinator", "Startups",
          "y combinator startup, how to start business, startup school, founder advice, silicon valley"],
-
+        // Cleo Abram
+        ["7ARBJQn6QkM", "Cleo Abram — Future Tech 1", "Cleo Abram", "Future Tech & Science",
+         "cleo abram, future tech, science explained, huge if true, technology"],
+        //IshaVision
+        ["jpo_F7G3CGM", "The Simplest Business Model You Can Make $10k/Month With", "IshaVision", "Business",
+ "ishavision, simplest business model, $10k month, online business, side hustle, make money online, business model"],
          // code with harry
         ["ldgl9Bd3lLg", "Linux Full Course in Hindi (2027) | Complete Linux Tutorial for Beginners & DevOps + Notes ", "CodeWithHarry", "CS",
          "alex hormozi, passion vs skill, business success, entrepreneurship motivation, scaling business"],
-//IshaVision
-        ["jpo_F7G3CGM", "The Simplest Business Model You Can Make $10k/Month With", "IshaVision", "Business",
- "ishavision, simplest business model, $10k month, online business, side hustle, make money online, business model"],
+        //turi Trades
+         ["cf1W5dK7srQ", "Tori Trades — Video 17", "Tori Trades", "Finance & Trading",
+         "tori trades, scalping stocks, intraday moves, technicals, trend"],
           // Stanford
         ["UF8uR6Z6KLc", "Steve Jobs: 2005 Stanford commencement speech", "Stanford", "Mindset",
          "steve jobs stanford speech, stay hungry stay foolish, commencement speech, apple founder advice"],
