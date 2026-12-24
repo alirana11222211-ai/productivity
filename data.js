@@ -1,5 +1,6 @@
 window.MINDERZ = {
     channels: [
+                ["IshaVision", "Business", "https://www.youtube.com/@officialishavision"],
         ["CodeWithHarry", "SC", "https://www.youtube.com/@CodeWithHarry"],
         ["Raj Shamani", "Business", "https://www.youtube.com/@rajshamani"],
         ["Nikhil Kamath", "Business", "https://www.youtube.com/@nikhil.kamath"],
@@ -15,10 +16,13 @@ window.MINDERZ = {
     ].map(([name, cat, url]) => ({ name, cat, url })),
 
     videos: [
-         // Alex Hormozi
+         // code with harry
         ["ldgl9Bd3lLg", "Linux Full Course in Hindi (2027) | Complete Linux Tutorial for Beginners & DevOps + Notes ", "CodeWithHarry", "CS",
          "alex hormozi, passion vs skill, business success, entrepreneurship motivation, scaling business"],
-
+//IshaVision
+        ["jpo_F7G3CGM", "The Simplest Business Model You Can Make $10k/Month With", "IshaVision", "Business",
+ "ishavision, simplest business model, $10k month, online business, side hustle, make money online, business model"],
+      
         // Raj Shamani
         ["list:PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ", "Figuring Out: full episodes playlist", "Raj Shamani", "Business",
          "raj shamani playlist, figuring out full episodes, indian business podcast, founder interviews", "X7utxgBSWS4"],
