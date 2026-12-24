@@ -15,6 +15,10 @@ window.MINDERZ = {
     ].map(([name, cat, url]) => ({ name, cat, url })),
 
     videos: [
+         // Alex Hormozi
+        ["ldgl9Bd3lLg", "Linux Full Course in Hindi (2027) | Complete Linux Tutorial for Beginners & DevOps + Notes ", "CodeWithHarry", "CS",
+         "alex hormozi, passion vs skill, business success, entrepreneurship motivation, scaling business"],
+
         // Raj Shamani
         ["list:PLE0Jo6NF_JYO5-phess8GKafKMtPv3tfZ", "Figuring Out: full episodes playlist", "Raj Shamani", "Business",
          "raj shamani playlist, figuring out full episodes, indian business podcast, founder interviews", "X7utxgBSWS4"],
