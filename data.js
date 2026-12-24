@@ -29,8 +29,8 @@ window.MINDERZ = {
         ["ldgl9Bd3lLg", "Linux Full Course in Hindi (2027) | Complete Linux Tutorial for Beginners & DevOps + Notes ", "CodeWithHarry", "CS",
          "alex hormozi, passion vs skill, business success, entrepreneurship motivation, scaling business"],
         //turi Trades
-         ["cf1W5dK7srQ", "Tori Trades — Video 17", "Tori Trades", "Finance & Trading",
-         "tori trades, scalping stocks, intraday moves, technicals, trend"],
+         ["Y8efWZ2M1y8", "Tori Trades — Video 8", "Tori Trades", "Finance & Trading",
+         "tori trades, stock setups, entry exit strategy, trading education, profit"],
           // Stanford
         ["UF8uR6Z6KLc", "Steve Jobs: 2005 Stanford commencement speech", "Stanford", "Mindset",
          "steve jobs stanford speech, stay hungry stay foolish, commencement speech, apple founder advice"],
@@ -140,6 +140,7 @@ window.MINDERZ = {
          "qiskit, quantum computing practice, ibm quantum, olivia lanes, quantum applications"],
 
         // Tori Trades
+        
         ["yHAC0xtBR2Q", "Tori Trades — Video 1", "Tori Trades", "Finance & Trading",
          "tori trades, trading, stocks, finance, market analysis, price action"],
         ["zai2jojP1hY", "Tori Trades — Video 2", "Tori Trades", "Finance & Trading",
@@ -154,8 +155,6 @@ window.MINDERZ = {
          "tori trades, day trading tips, scalping, support resistance, trading plan"],
         ["qLtq73bTPBA", "Tori Trades — Video 7", "Tori Trades", "Finance & Trading",
          "tori trades, trend following, momentum stocks, breakout trading, trader mindset"],
-        ["Y8efWZ2M1y8", "Tori Trades — Video 8", "Tori Trades", "Finance & Trading",
-         "tori trades, stock setups, entry exit strategy, trading education, profit"],
         ["G29LbG1Xkvw", "Tori Trades — Video 9", "Tori Trades", "Finance & Trading",
          "tori trades, market recap, volume analysis, swing trading, trading routine"],
         ["1JiU2KJG3J8", "Tori Trades — Video 10", "Tori Trades", "Finance & Trading",
@@ -173,6 +172,8 @@ window.MINDERZ = {
         ["WoY_tI10jCs", "Tori Trades — Video 16", "Tori Trades", "Finance & Trading",
          "tori trades, trading lessons, breakout setup, stop loss, discipline"],
        
+         ["cf1W5dK7srQ", "Tori Trades — Video 17", "Tori Trades", "Finance & Trading",
+         "tori trades, scalping stocks, intraday moves, technicals, trend"],
         ["H8B5ujLnU-8", "Tori Trades — Video 18", "Tori Trades", "Finance & Trading",
          "tori trades, how to read charts, candlesticks, trading patterns, risk"],
         ["Uqk1ingBpf8", "Tori Trades — Video 19", "Tori Trades", "Finance & Trading",
